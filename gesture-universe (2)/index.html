@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b20">
+  <meta name="description" content="Gesture Universe 手势宇宙——通过自然手势探索、创造和连接数字宇宙。">
+  <title>手势宇宙 · Gesture Universe</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="手势宇宙首页">
+      <span class="brand-mark">✳</span><span><b>手势宇宙</b><small>GESTURE UNIVERSE</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="打开导航" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#experience">宇宙体验</a><a href="#gestures">手势玩法</a><a href="#about">项目理念</a>
+    </nav>
+    <button class="button button-small" id="headerStart">开启体验 <span>↗</span></button>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> 用双手，打开另一个宇宙</div>
+        <h1>让手势<br><span>成为宇宙的语言。</span></h1>
+        <p class="hero-desc">无需复杂设备，用自然的手部动作探索、创造与连接。<br>每一次挥动，都是一次通往数字宇宙的邀请。</p>
+        <div class="hero-actions">
+          <button class="button" id="heroStart">进入手势宇宙 <span>↗</span></button>
+          <a class="button button-ghost" href="#gestures">了解玩法</a>
+        </div>
+        <div class="live-status"><span class="status-dot"></span><span id="globalStatus">交互体验已就绪 · 可开启摄像头</span></div>
+        <div class="micro-label">CAMERA-BASED　·　REAL-TIME　·　PLAYFUL</div>
+      </div>
+
+      <div class="universe-panel" id="experience">
+        <div class="panel-topline"><span>● LIVE INTERACTION</span><span id="modeLabel">等待手势</span></div>
+        <canvas id="universeCanvas" aria-label="可交互的动态宇宙动画"></canvas>
+        <div class="floating-tag tag-one">✦ 星尘正在聚集</div>
+        <div class="floating-tag tag-two">✋ 用手势改变轨道</div>
+        <div class="camera-preview" id="cameraPreview">
+          <video id="cameraVideo" autoplay muted playsinline></video>
+          <span>CAMERA PREVIEW</span>
+        </div>
+        <div class="interaction-readout">
+          <div class="readout-icon" id="readoutIcon">✋</div>
+          <div class="readout-copy"><small>当前交互</small><b id="readoutTitle">准备探索</b><span id="readoutHint">移动鼠标或触摸屏幕，也可开启摄像头</span></div>
+          <span class="readout-arrow">↗</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell gesture-section" id="gestures">
+      <div class="section-heading">
+        <div><span class="section-kicker">DISCOVER YOUR POWERS</span><h2>用一个手势，触发一种可能</h2><p>选择一种玩法，或开启摄像头进行实时手势识别。</p></div>
+        <div class="heading-aside">YOUR HANDS.<br>YOUR UNIVERSE.</div>
+      </div>
+      <div class="gesture-grid">
+        <button class="gesture-card" data-mode="create">
+          <span class="card-index">01 / CREATE</span><span class="gesture-symbol symbol-cyan">✋</span>
+          <strong>张开手掌</strong><p>释放能量，生成一颗属于你的专属星球。</p><span class="card-link">创造星球 ↗</span>
+        </button>
+        <button class="gesture-card" data-mode="grab">
+          <span class="card-index">02 / GRAB</span><span class="gesture-symbol symbol-violet">✦</span>
+          <strong>手指捏合</strong><p>捕捉星尘与光点，把宇宙元素带到身边。</p><span class="card-link">捕捉星尘 ↗</span>
+        </button>
+        <button class="gesture-card" data-mode="navigate">
+          <span class="card-index">03 / NAVIGATE</span><span class="gesture-symbol symbol-pink">〰</span>
+          <strong>挥手滑动</strong><p>穿越星际轨道，用手部动作决定前进方向。</p><span class="card-link">探索轨道 ↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section-shell try-section">
+      <div class="try-copy">
+        <span class="section-kicker">TRY IT YOURSELF</span>
+        <h2>让现实，<br>成为宇宙的一部分。</h2>
+        <p>允许摄像头访问后，将手放在镜头前。系统会尝试识别张开手掌与捏合动作。摄像头仅在你主动开启后启动。</p>
+        <button class="button" id="cameraStart">开启摄像头 <span>↗</span></button>
+        <small class="privacy-note">♧ 演示页面不会主动上传或保存摄像头视频。</small>
+      </div>
+      <div class="camera-stage">
+        <div class="camera-orbit orbit-a"></div><div class="camera-orbit orbit-b"></div>
+        <div class="camera-hand">✋</div>
+        <span class="camera-stage-status" id="cameraStatus">等待授权</span>
+        <div class="camera-controls"><button class="mini-button" id="cameraStop">关闭摄像头</button><button class="mini-button" id="resetExperience">重置交互</button></div>
+      </div>
+    </section>
+
+    <section class="section-shell about-section" id="about">
+      <span class="section-kicker">01 — INTERACTION DESIGN</span>
+      <div><h2>技术不该成为距离。<br><span>交互应该像呼吸一样自然。</span></h2><p>手势宇宙把动作转化为视觉反馈，让探索数字世界这件事变得直觉、轻松而有趣。</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <b>✳ 手势宇宙</b><span>DESIGNED FOR A MORE HUMAN DIGITAL WORLD</span><a href="#home">回到顶部 ↑</a>
+  </footer>
+
+  <!-- MediaPipe Hands：手部关键点识别库，通过 CDN 加载 -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
